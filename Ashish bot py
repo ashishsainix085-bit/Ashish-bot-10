@@ -1,0 +1,36 @@
+import asyncio
+from telegram import Update
+from telegram.ext import Application, CommandHandler, MessageHandler, filters, ContextTypes
+
+# Replace with your bot token from BotFather
+BOT_TOKEN = "YOUR_BOT_TOKEN_HERE"
+
+# Command: /start
+async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
+    await update.message.reply_text("Hello! I'm a bot. Send me any message and I'll echo it back.")
+
+# Command: /help
+async def help_command(update: Update, context: ContextTypes.DEFAULT_TYPE):
+    await update.message.reply_text("Commands:\n/start - Start bot\n/help - Show this help\nJust send any message to echo it.")
+
+# Echo any text message
+async def echo(update: Update, context: ContextTypes.DEFAULT_TYPE):
+    user_message = update.message.text
+    await update.message.reply_text(f"You said: {user_message}")
+
+# Main function to run the bot
+def main():
+    # Create application
+    app = Application.builder().token(BOT_TOKEN).build()
+
+    # Add handlers
+    app.add_handler(CommandHandler("start", start))
+    app.add_handler(CommandHandler("help", help_command))
+    app.add_handler(MessageHandler(filters.TEXT & ~filters.COMMAND, echo))
+
+    # Start bot
+    print("Bot is running...")
+    app.run_polling()
+
+if __name__ == "__main__":
+    main()
